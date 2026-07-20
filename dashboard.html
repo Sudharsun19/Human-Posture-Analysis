@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="protectPage(); checkWeeklyReminder();">
+
+<div class="sidebar">
+<h2>PostureDetector</h2>
+
+<button class="nav-btn active">Dashboard</button>
+
+<button class="nav-btn" onclick="navigateTo('progress.html')">Progress</button>
+<button class="nav-btn logout-btn" onclick="logout()">Logout</button>
+<button class="nav-btn" onclick="toggleSettings()">
+⚙ Settings
+</button>
+</div>
+
+<div class="main">
+
+<h1>Welcome Dashboard</h1>
+
+<div class="dashboard-grid">
+
+<div class="card" onclick="navigateTo('analyze.html')">
+<h3>🧍 Check Posture</h3>
+<p>Analyze Your Posture </p>
+</div>
+
+<div class="card" onclick="navigateTo('exercise.html')">
+<h3>🏋 Exercises</h3>
+<p>View & complete your exercises</p>
+</div>
+
+</div>
+<div id="settingsPanel" class="card" style="display:none; margin-top:20px;">
+    <h3>Settings</h3>
+
+    <button onclick="clearAllData()" style="background:red; color:white; padding:10px; border:none; border-radius:8px;">
+        Clear History
+    </button>
+</div>
+
+<div id="reminder"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

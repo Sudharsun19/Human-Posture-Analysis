@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Exercises</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="protectPage(); loadExercises();">
+
+<div class="main fade-in">
+
+    <h1 class="title">Your Exercises</h1>
+
+    <h2 id="currentScoreText" class="score-glow"></h2>
+
+    <!-- LEVEL TEXT (JS will fill this) -->
+    <h3 id="levelText"></h3>
+
+    <!-- TRACKER -->
+    <h3 id="exerciseTracker" style="margin-bottom:15px;"></h3>
+
+    <!-- EXERCISES -->
+    <div id="exerciseContainer" class="exercise-grid"></div>
+
+    <!-- COMPLETION MESSAGE -->
+    <div id="completionMessage" class="completion"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Analyze Posture</title>
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- 🔥 AI LIBRARIES (IMPORTANT) -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils"></script>
+
+</head>
+
+<body onload="protectPage();">
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar">
+    <h2>PostureDetector</h2>
+
+    <button class="nav-btn" onclick="navigateTo('dashboard.html')">Dashboard</button>
+    <button class="nav-btn" onclick="navigateTo('progress.html')">Progress</button>
+    <button class="nav-btn logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="main">
+
+<div class="top-bar">
+    <h1 class="title">📸 Analyze Your Posture</h1>
+    <div class="user-badge">AI Scan Mode</div>
+</div>
+
+<!-- ===== UPLOAD CARD ===== -->
+<div class="card upload-card fade-in">
+
+    <h3>Upload Your Image</h3>
+
+    <!-- 🔥 JAZZ UPLOAD -->
+    <label for="imageInput" class="upload-box" id="uploadBox">
+
+        <input type="file" id="imageInput" accept="image/*" hidden>
+
+        <div id="uploadContent">
+            <p class="upload-icon">📂</p>
+            <p>Click or Drag Image</p>
+            <span style="opacity:0.6;">JPG / PNG Supported</span>
+        </div>
+
+        <img id="previewImage" />
+
+    </label>
+
+    <!-- BUTTON -->
+    <button onclick="analyzePosture()" id="analyzeBtn" class="jazz-btn">
+        ⚡ Analyze Posture
+    </button>
+
+    <!-- PROGRESS -->
+    <div class="progress">
+        <div class="bar" id="progressBar"></div>
+    </div>
+
+    <!-- SCAN -->
+    <div id="scanContainer"></div>
+
+</div>
+
+<!-- ===== CAMERA SECTION ===== -->
+<div class="card fade-in">
+
+    <h3>Use Camera</h3>
+
+    <div class="camera-section">
+
+        <video id="cameraPreview" autoplay playsinline></video>
+
+        <div id="cameraOverlay">
+            <span id="countdown">10</span>
+        </div>
+
+        <button onclick="startCamera()" class="jazz-btn">
+            🎥 Capture with AI Camera
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ===== RESULT ===== -->
+<div class="card">
+    <h3>Result</h3>
+    <div id="result"></div>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+<!-- ================= DRAG + PREVIEW (FIXED) ================= -->
+<script>
+const input = document.getElementById("imageInput");
+const preview = document.getElementById("previewImage");
+const uploadBox = document.getElementById("uploadBox");
+const uploadContent = document.getElementById("uploadContent");
+
+/* ===== CLICK PREVIEW ===== */
+input.addEventListener("change", function(){
+    const file = this.files[0];
+    if(file){
+        const reader = new FileReader();
+        reader.onload = function(e){
+            preview.src = e.target.result;
+            preview.style.display = "block";
+            uploadContent.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+/* ===== DRAG OVER ===== */
+uploadBox.addEventListener("dragover", (e)=>{
+    e.preventDefault();
+    uploadBox.classList.add("dragover");
+});
+
+/* ===== DRAG LEAVE ===== */
+uploadBox.addEventListener("dragleave", ()=>{
+    uploadBox.classList.remove("dragover");
+});
+
+/* ===== DROP (FIXED) ===== */
+uploadBox.addEventListener("drop", (e)=>{
+    e.preventDefault();
+    uploadBox.classList.remove("dragover");
+
+    const file = e.dataTransfer.files[0];
+
+    if(file){
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(file);
+        input.files = dataTransfer.files;
+
+        const reader = new FileReader();
+        reader.onload = function(e){
+            preview.src = e.target.result;
+            preview.style.display = "block";
+            uploadContent.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+
+</body>
+</html>

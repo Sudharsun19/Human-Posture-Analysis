@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>PostureDetector | Enterprise Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GLOBAL ===== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+background:#0b0f1a;
+color:white;
+overflow:hidden;
+}
+
+/* ===== LEFT BRAND PANEL ===== */
+.brand-panel{
+flex:1;
+display:flex;
+flex-direction:column;
+justify-content:center;
+padding:80px;
+background:linear-gradient(135deg,#111827,#1e1b4b,#312e81);
+position:relative;
+overflow:hidden;
+}
+
+.brand-panel::before{
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background:radial-gradient(circle,#7c3aed55,transparent);
+top:-100px;
+left:-100px;
+filter:blur(120px);
+animation:float 10s infinite alternate ease-in-out;
+}
+
+@keyframes float{
+from{transform:translateY(-40px);}
+to{transform:translateY(40px);}
+}
+
+.brand-panel h1{
+font-size:42px;
+font-weight:700;
+margin-bottom:20px;
+}
+
+.brand-panel p{
+opacity:0.7;
+max-width:450px;
+line-height:1.6;
+}
+
+/* ===== RIGHT LOGIN PANEL ===== */
+.login-panel{
+width:480px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0f172a;
+position:relative;
+}
+
+.login-card{
+width:360px;
+padding:50px 40px;
+border-radius:20px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(30px);
+border:1px solid rgba(255,255,255,0.08);
+box-shadow:0 25px 60px rgba(0,0,0,0.6);
+animation:fadeUp .8s ease forwards;
+}
+
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.login-card h2{
+margin-bottom:30px;
+font-weight:600;
+}
+
+/* ===== FLOATING INPUT ===== */
+.input-group{
+position:relative;
+margin-bottom:25px;
+}
+
+.input-group input{
+width:100%;
+padding:14px 12px;
+border:none;
+border-radius:10px;
+background:rgba(255,255,255,0.08);
+color:white;
+outline:none;
+}
+
+.input-group label{
+position:absolute;
+left:12px;
+top:14px;
+font-size:14px;
+opacity:0.6;
+transition:.3s;
+pointer-events:none;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label{
+top:-10px;
+left:8px;
+font-size:12px;
+background:#0f172a;
+padding:0 6px;
+opacity:1;
+}
+
+/* ===== TOGGLE PASSWORD ===== */
+.toggle-pass{
+position:absolute;
+right:12px;
+top:14px;
+cursor:pointer;
+font-size:12px;
+opacity:0.6;
+}
+
+/* ===== OPTIONS ===== */
+.options{
+display:flex;
+justify-content:space-between;
+font-size:13px;
+opacity:0.7;
+margin-bottom:20px;
+}
+
+/* ===== BUTTON ===== */
+.login-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:linear-gradient(45deg,#6366f1,#8b5cf6);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.login-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 0 25px #8b5cf688;
+}
+
+/* ===== LOADING STATE ===== */
+.loading{
+opacity:0.7;
+pointer-events:none;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+margin-top:25px;
+font-size:12px;
+opacity:0.5;
+text-align:center;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1000px){
+.brand-panel{display:none;}
+.login-panel{width:100%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LEFT SIDE -->
+<div class="brand-panel">
+    <h1>PostureDetector</h1>
+    <p>
+        Enterprise-grade AI posture intelligence platform.
+        Monitor, analyze, and optimize posture performance
+        with advanced machine learning insights.
+    </p>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="login-panel">
+
+<div class="login-card">
+
+<h2>Sign in to your account</h2>
+
+<div class="input-group">
+<input type="text" id="username" placeholder=" " required>
+<label>Username</label>
+</div>
+
+<div class="input-group">
+<input type="password" id="password" placeholder=" " required>
+<label>Password</label>
+<span class="toggle-pass" onclick="togglePassword()">Show</span>
+</div>
+
+<div class="options">
+<label><input type="checkbox"> Remember me</label>
+<span style="cursor:pointer;">Forgot password?</span>
+</div>
+
+<button class="login-btn" onclick="login()" id="loginBtn">
+Sign In
+</button>
+
+<div class="footer">
+© 2026 PostureDetector Technologies
+</div>
+
+</div>
+</div>
+
+<script>
+
+function togglePassword(){
+const pass=document.getElementById("password");
+const toggle=document.querySelector(".toggle-pass");
+
+if(pass.type==="password"){
+pass.type="text";
+toggle.innerText="Hide";
+}else{
+pass.type="password";
+toggle.innerText="Show";
+}
+}
+
+function login(){
+const username=document.getElementById("username").value.trim();
+const password=document.getElementById("password").value.trim();
+const btn=document.getElementById("loginBtn");
+
+if(username===""||password===""){
+alert("Please enter credentials");
+return;
+}
+
+btn.innerText="Signing In...";
+btn.classList.add("loading");
+
+setTimeout(()=>{
+localStorage.setItem("loggedIn","true");
+localStorage.setItem("currentUser",username);
+
+if(!localStorage.getItem("history_"+username)){
+localStorage.setItem("history_"+username,JSON.stringify([]));
+}
+
+window.location.href="dashboard.html";
+},1000);
+}
+
+</script>
+
+</body>
+</html>

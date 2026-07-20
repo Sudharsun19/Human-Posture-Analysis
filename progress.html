@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Progress</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- ✅ Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body onload="protectPage(); loadProgressChart();">
+
+<div class="main fade-in">
+
+    <div class="top-bar">
+        <h1 class="title">📊 Your Progress</h1>
+        <div class="user-badge">Live Tracking</div>
+    </div>
+
+    <!-- ✅ ONLY THIS CONTAINER -->
+    <div id="progressContainer"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
